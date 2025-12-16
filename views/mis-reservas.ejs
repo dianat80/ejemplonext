@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.2em;
+        }
+        
+        .user-info {
+            background: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            background: #1565c0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #0d47a1;
+        }
+        
+        .btn-success {
+            background: #2e7d32;
+        }
+        
+        .btn-success:hover {
+            background: #1b5e20;
+        }
+        
+        .btn-danger {
+            background: #e53935;
+        }
+        
+        .btn-danger:hover {
+            background: #c62828;
+        }
+        
+        .reservas-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .reservas-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .reservas-header h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+        }
+        
+        .reservas-count {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            color: #495057;
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: top;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .reserva-id {
+            font-weight: 600;
+            color: #1565c0;
+        }
+        
+        .estado-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .estado-activa {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .estado-cancelada {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .estado-completada {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .acciones {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1> Mis Reservas</h1>
+                <% if (user) { %>
+                    <div class="user-info">
+                         <%= user.nombre %> | <%= user.email %>
+                    </div>
+                <% } %>
+            </div>
+            
+            <!-- Mostrar mensajes flash -->
+            <% if (messages?.success?.length) { %>
+                <div class="alert alert-success">
+                     <%= messages.success[0] %>
+                </div>
+            <% } %>
+
+            <% if (messages?.error?.length) { %>
+                <div class="alert alert-error">
+                     <%= messages.error[0] %>
+                </div>
+            <% } %>
+
+            
+            <div class="nav-buttons">
+                <a href="/" class="btn">Inicio</a>
+                <a href="/equipos" class="btn btn-success"> Ver Equipos</a>
+                <a href="/logout" class="btn btn-danger"> Cerrar Sesión</a>
+            </div>
+        </header>
+        
+        <div class="info-box">
+            <h3> Información importante:</h3>
+            <p>• Solo puedes reservar un equipo por día</p>
+            <p>• Las reservas se pueden cancelar hasta 24 horas antes</p>
+            <p>• Los equipos deben ser devueltos en el horario establecido</p>
+        </div>
+        
+        <div class="reservas-container">
+            <div class="reservas-header">
+                <h2>Tus reservas activas</h2>
+                <div class="reservas-count">
+                    Total: <%= reservas ? reservas.length : 0 %> reservas
+                </div>
+            </div>
+            
+            <% if (reservas && reservas.length > 0) { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Equipo</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% reservas.forEach(reserva => { %>
+                            <tr>
+                                <td class="reserva-id">#<%= reserva.id %></td>
+                                <td>
+                                    <strong><%= reserva.equipo %></strong>
+                                </td>
+                                <td>
+                                    <strong><%= reserva.fecha %></strong>
+                                </td>
+                                <td>
+                                    <span class="estado-badge estado-<%= reserva.estado.toLowerCase() %>">
+                                        <%= reserva.estado %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="acciones">
+                                        <% if (reserva.estado === 'Activa') { %>
+                                            <button class="btn btn-danger btn-sm" 
+                                                    onclick='cancelarReserva("<%= reserva.id %>")'</button>
+                                                 Cancelar
+                                            </button>
+                                        <% } %>
+                                        <a href="/equipos" class="btn btn-sm"> Nueva reserva</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } else { %>
+                <div class="empty-state">
+                    <div></div>
+                    <h3>No tienes reservas activas</h3>
+                    <p>No se encontraron reservas en tu cuenta.</p>
+                    <a href="/equipos" class="btn" style="margin-top: 20px;">
+                         Ver equipos disponibles
+                    </a>
+                </div>
+            <% } %>
+        </div>
+        
+        <footer>
+            <p>Sistema de Reservas de Equipos | Última actualización: <%= new Date().toLocaleTimeString('es-ES') %></p>
+        </footer>
+    </div>
+    
+    <script>
+        function cancelarReserva(reservaId) {
+            if (confirm('¿Estás seguro de cancelar esta reserva?')) {
+                alert('Reserva #' + reservaId + ' cancelada (en un sistema real esto cancelaría en la base de datos)');
+                
+            }
+        }
+    </script>
+</body>
+</html>

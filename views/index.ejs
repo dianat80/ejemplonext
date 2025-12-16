@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .message-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+        .card-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        .card h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .user-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            padding: 20px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <!-- Agrega esto en algún lugar después del header -->
+<% if (user) { %>
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-icon"></div>
+            <div class="stat-info">
+                <h3>Mis Reservas</h3>
+                <p id="total-reservas">Cargando...</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"></div>
+            <div class="stat-info">
+                <h3>Equipos Disponibles Hoy</h3>
+                <p id="disponibles-hoy">Cargando...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Cargar estadísticas en tiempo real
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/api/status')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Estado del sistema:', data);
+                });
+            
+            // Podrías agregar más llamadas API aquí para estadísticas reales
+        });
+    </script>
+<% } %>
+            <h1> <%= title %></h1>
+            <p class="subtitle"><%= message %></p>
+            
+            <% if (messages?.success?.length) { %>
+            <div class="alert alert-success"><%= messages.success[0] %></div>
+            <% } %>
+
+            <% if (messages?.error?.length) { %>
+            <div class="alert alert-error">
+                ❌ <%= messages.error[0] %>
+            </div>
+            <% } %>
+
+
+            <% if (messages?.warning?.length) { %>
+            <div class="alert alert-warning"><%= messages.warning[0] %></div>
+            <% } %>
+
+            
+            <!-- Información del usuario -->
+            <div class="user-info">
+                <% if (user) { %>
+                    <p> Hola, <strong><%= user.nombre %></strong> (<%= user.email %>)</p>
+                    <div style="margin-top: 10px;">
+                        <a href="/equipos" class="btn">Ver Equipos</a>
+                        <a href="/reservas/mis-reservas" class="btn" style="background: #2ecc71;">Mis Reservas</a>
+                        <a href="/logout" class="btn" style="background: #e74c3c;">Cerrar Sesión</a>
+                    </div>
+                <% } else { %>
+                    <p> Por favor inicia sesión para acceder al sistema</p>
+                    <div style="margin-top: 10px;">
+                        <a href="/login" class="btn">Iniciar Sesión</a>
+                        <a href="/register" class="btn" style="background: #2ecc71;">Registrarse</a>
+                    </div>
+                <% } %>
+            </div>
+        </header>
+        
+        <div class="message-box">
+            <h3> Sistema funcionando correctamente</h3>
+            <p><strong>Ruta del proyecto:</strong> C:\Proyectos_React\reservas-equipos</p>
+            <p><strong>Fecha:</strong> <%= new Date().toLocaleDateString('es-ES') %></p>
+        </div>
+        
+        <div class="grid">
+            <a href="/equipos" class="card">
+                <div class="card-icon"></div>
+                <h3>Ver Equipos</h3>
+                <p>Consulta la disponibilidad de equipos de cómputo</p>
+            </a>
+            
+            <a href="/mis-reservas" class="card">
+                <div class="card-icon"></div>
+                <h3>Mis Reservas</h3>
+                <p>Revisa y gestiona tus reservas activas</p>
+            </a>
+            
+            <% if (!user) { %>
+            <a href="/login" class="card">
+                <div class="card-icon"></div>
+                <h3>Iniciar Sesión</h3>
+                <p>Accede a tu cuenta para hacer reservas</p>
+            </a>
+            
+            <a href="/register" class="card">
+                <div class="card-icon"></div>
+                <h3>Registrarse</h3>
+                <p>Crea una nueva cuenta en el sistema</p>
+            </a>
+            <% } else { %>
+            <a href="/logout" class="card">
+                <div class="card-icon"></div>
+                <h3>Cerrar Sesión</h3>
+                <p>Salir de tu cuenta actual</p>
+            </a>
+            
+            <div class="card" style="background: #f8f9fa; cursor: default;">
+                <div class="card-icon">👤</div>
+                <h3>Tu Cuenta</h3>
+                <p>Conectado como: <strong><%= user.email %></strong></p>
+            </div>
+            <% } %>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <h3>🔗 Enlaces rápidos:</h3>
+            <div style="margin-top: 15px;">
+                <a href="/api/status" style="color: #3498db; margin: 0 10px;">API Status</a> |
+                <a href="/test" style="color: #3498db; margin: 0 10px;">Página de prueba</a> |
+                <a href="/equipos?fecha=<%= new Date().toISOString().split('T')[0] %>" style="color: #3498db; margin: 0 10px;">Equipos hoy</a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Sistema de Reservas de Equipos &copy; <%= currentYear %></p>
+        <p>Desarrollado con Node.js, Express y PostgreSQL</p>
+    </footer>
+</body>
+</html>
